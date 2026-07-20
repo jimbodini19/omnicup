@@ -1,0 +1,155 @@
+(function(){
+const D=LEAGUE_DATA;
+const SLOTS=12, ROUNDS=20;
+const pad=n=>String(n).padStart(2,'0');
+function pickNo(slot,round){ return round+'.'+pad(round%2===1?slot:(SLOTS+1-slot)); }
+function parseBook(name){
+  const b=D.books[name]; if(!b) return [];
+  return b.picks.split(';').map((s,i)=>{
+    const p=s.split('^');
+    return {sport:p[0], entry:p[1], round:i+1, pick:pickNo(b.slot,i+1)};
+  });
+}
+const rem=t=>+(t.e-t.p).toFixed(1);
+const byRem=D.standings.slice().sort((a,b)=>rem(b)-rem(a));
+const maxRem=Math.max.apply(null,D.standings.map(rem));
+
+function statusOf(p){
+  if(D.scored.indexOf(p.sport)>-1) return 'scored';
+  if(p.sport==='WC') return (D.eliminated[p.entry]!==undefined)?'out':'live';
+  return 'live';
+}
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function render(name){
+  const me=D.standings.find(t=>t.n===name);
+  const book=parseBook(name);
+  const rankPts=D.standings.findIndex(t=>t.n===name)+1;
+  const rankRem=byRem.findIndex(t=>t.n===name)+1;
+  const leader=D.standings[0];
+  const live=book.filter(p=>statusOf(p)==='live');
+  const out=book.filter(p=>statusOf(p)==='out');
+  const bySport={};
+  live.forEach(p=>{(bySport[p.sport]=bySport[p.sport]||[]).push(p);});
+  const liveSports=Object.keys(bySport).sort((a,b)=>bySport[b].length-bySport[a].length);
+
+  document.getElementById('sub').textContent='Multi-sport draft league  ·  '+D.standings.length+' teams  ·  Updated '+D.asOf;
+  document.getElementById('bigboard').href='https://omni-fantasy.web.app/BigBoard?league='+D.leagueKey;
+
+  const drift=rankRem-rankPts;
+  const driftTxt = drift>1 ? '<strong style="color:var(--red)">projected to fall</strong>' : drift<-1 ? '<strong style="color:var(--green)">projected to climb</strong>' : '<strong>roughly holding position</strong>';
+  document.getElementById('verdict').innerHTML=
+    '<strong style="color:var(--text)">'+esc(name)+'</strong> sits <strong>'+rankPts+'</strong> of '+D.standings.length+' on points and <strong>'+rankRem+
+    '</strong> of '+D.standings.length+' on points still to come, so they are '+driftTxt+'. '+
+    live.length+' live entries left across '+liveSports.length+' sport'+(liveSports.length===1?'':'s')+'.';
+
+  document.getElementById('kpis').innerHTML=
+    kpi(me.p,'Points ('+ord(rankPts)+')','var(--blue)')+
+    kpi(rem(me),'Expected left ('+ord(rankRem)+')', rem(me)>=100?'var(--green)':rem(me)>=85?'var(--yellow)':'var(--red)')+
+    kpi(name===leader.n?'Leader':'-'+(leader.p-me.p),'Behind leader', name===leader.n?'var(--green)':'var(--red)')+
+    kpi(live.length,'Live entries','var(--blue)');
+
+  // LIVE
+  var h='';
+  if(liveSports.length){
+    h+='<div class="sec-lbl">Live entries by sport</div>';
+    liveSports.forEach(sp=>{
+      const arr=bySport[sp];
+      h+='<div class="card b"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">'+
+         '<span class="pill p-live">'+sp+'</span><strong style="color:var(--text)">'+arr.length+' entr'+(arr.length===1?'y':'ies')+'</strong></div>'+
+         arr.map(p=>'<div style="padding:2px 0"><span style="color:var(--text)">'+esc(p.entry)+'</span> <span style="color:var(--text3)">'+p.pick+'</span></div>').join('')+
+         '</div>';
+    });
+    const top=liveSports[0];
+    h+='<div class="card g"><strong style="color:var(--green)">Biggest concentration: '+top+'</strong> with '+bySport[top].length+
+       ' of '+live.length+' live entries. That sport carries a disproportionate share of this team’s remaining upside.</div>';
+  } else {
+    h+='<div class="card r"><strong style="color:var(--red)">No live entries.</strong> Every sport on this book has been scored or eliminated.</div>';
+  }
+  if(out.length){
+    h+='<div class="sec-lbl">Eliminated</div>';
+    out.forEach(p=>{
+      const why=D.eliminated[p.entry];
+      h+='<div class="card r"><span class="pill p-dead">'+p.sport+'</span> <strong style="color:var(--text)">'+esc(p.entry)+'</strong>'+(why?'<br>'+esc(why):'')+'</div>';
+    });
+  }
+  const missing=D.live.filter(s=>!bySport[s]&&!book.some(p=>p.sport===s));
+  if(missing.length) h+='<div class="card y"><strong style="color:var(--yellow)">No exposure at all in:</strong> '+missing.join(', ')+'. Those sports will score for other teams and not this one.</div>';
+  document.getElementById('panel-live').innerHTML=h;
+
+  // STANDINGS
+  h='<div class="card b"><strong style="color:var(--text)">Two different questions.</strong> <strong>Points</strong> is where a team stands now. <strong>Left</strong> is expected minus current, meaning what the league model still projects from unscored sports. Sorting by Left is the honest read on direction.</div>';
+  h+='<div class="sec-lbl">By points</div><table><thead><tr><th>#</th><th>Team</th><th class="num">Pts</th><th class="num">Exp</th><th class="num">Left</th><th style="width:28%">Upside left</th></tr></thead><tbody>';
+  D.standings.forEach((t,i)=>{
+    h+='<tr class="'+(t.n===name?'me':'')+'"><td class="num dim">'+(i+1)+'</td><td>'+esc(t.n)+'</td>'+
+       '<td class="num" style="font-weight:700;color:var(--text)">'+t.p+'</td><td class="num dim">'+t.e+'</td>'+
+       '<td class="num" style="font-weight:700;color:'+(rem(t)>=100?'var(--green)':rem(t)>=85?'var(--yellow)':'var(--red)')+'">'+rem(t)+'</td>'+
+       '<td><div class="bar"><i style="width:'+Math.round(rem(t)/maxRem*100)+'%"></i></div></td></tr>';
+  });
+  h+='</tbody></table>';
+  h+='<div class="sec-lbl">Scored sports</div><div class="scroll"><table><thead><tr><th>Team</th>'+D.scored.map(s=>'<th class="num">'+s+'</th>').join('')+'</tr></thead><tbody>';
+  D.standings.forEach(t=>{
+    h+='<tr class="'+(t.n===name?'me':'')+'"><td>'+esc(t.n)+'</td>'+D.scored.map(s=>{const v=t.s[s]||0;
+      return '<td class="num" style="color:'+(v>=80?'var(--green)':v>=30?'var(--yellow)':v>0?'var(--text2)':'var(--text3)')+'">'+v+'</td>';}).join('')+'</tr>';
+  });
+  h+='</tbody></table></div>';
+  document.getElementById('panel-standings').innerHTML=h;
+
+  // BOOK
+  h='<div class="legend"><span><span class="dot" style="background:var(--green)"></span>Live</span>'+
+    '<span><span class="dot" style="background:var(--red)"></span>Eliminated</span>'+
+    '<span><span class="dot" style="background:var(--text3)"></span>Sport already scored</span></div>';
+  h+='<table><thead><tr><th class="num">Pick</th><th>Sport</th><th>Entry</th><th>Status</th></tr></thead><tbody>';
+  book.forEach(p=>{
+    const st=statusOf(p);
+    const pill=st==='live'?'<span class="pill p-live">LIVE</span>':st==='out'?'<span class="pill p-dead">OUT</span>':'<span class="pill p-done">SCORED</span>';
+    h+='<tr><td class="num dim">'+p.pick+'</td><td class="dim">'+p.sport+'</td><td style="color:var(--text)">'+esc(p.entry)+'</td><td>'+pill+'</td></tr>';
+  });
+  h+='</tbody></table>';
+  const cnt={}; book.forEach(p=>{cnt[p.sport]=(cnt[p.sport]||0)+1;});
+  const alloc=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(s=>s+' '+cnt[s]).join('  ·  ');
+  h+='<div class="card"><strong style="color:var(--text)">Draft allocation.</strong> '+ROUNDS+' picks from slot '+D.books[name].slot+'.<br><span class="dim">'+alloc+'</span></div>';
+  document.getElementById('panel-roster').innerHTML=h;
+
+  // WATCH
+  h='<div class="card b">There are no lineups, waivers or trades in this format. Every book is locked from draft day, so this is about knowing which events still matter and when.</div>';
+  h+='<div class="sec-lbl">Remaining calendar</div><table><thead><tr><th>When</th><th>Sport</th><th>Event</th><th>This team</th></tr></thead><tbody>';
+  const CAL=[
+    {w:'Aug to Dec 2026',s:'NCAAF',e:'Regular season'},
+    {w:'Sep 2026 to Jan 2027',s:'NFL',e:'Regular season'},
+    {w:'Late Sep to Oct 2026',s:'MLB',e:'Playoffs and World Series'},
+    {w:'Through 2026',s:'PGA',e:'Remaining majors and playoff events'},
+    {w:'Dec 2026 to Jan 2027',s:'NCAAF',e:'Conference titles and the CFP'},
+    {w:'Feb 2027',s:'NFL',e:'Playoffs and Super Bowl'}
+  ];
+  CAL.forEach(c=>{
+    const mine=(bySport[c.s]||[]).map(p=>p.entry).join(', ');
+    h+='<tr><td class="dim" style="white-space:nowrap">'+c.w+'</td><td><span class="pill '+(mine?'p-live':'p-done')+'">'+c.s+'</span></td>'+
+       '<td style="color:var(--text)">'+c.e+'</td><td class="'+(mine?'':'dim')+'">'+(mine?esc(mine):'no exposure')+'</td></tr>';
+  });
+  h+='</tbody></table>';
+  h+='<div class="sec-lbl">Scoring</div><div class="card">Points are awarded by how far an entry advances: <strong style="color:var(--green)">80</strong>, <strong style="color:var(--yellow)">50</strong>, <strong style="color:var(--yellow)">30</strong>, <strong class="dim">20</strong>, or <strong style="color:var(--text3)">0</strong>. One 100 has been awarded in NHL.</div>';
+  if(D.notes.WC) h+='<div class="card y"><strong style="color:var(--yellow)">Note on the World Cup.</strong> '+esc(D.notes.WC)+'</div>';
+  document.getElementById('panel-watch').innerHTML=h;
+
+  document.getElementById('foot').innerHTML='Data pulled from the Omnifantasy big board and standings on '+D.asOf+'. Static snapshot, no live connection.';
+}
+function kpi(v,l,c){return '<div class="kpi"><div class="v" style="color:'+c+'">'+v+'</div><div class="l">'+l+'</div></div>';}
+function ord(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
+
+// init
+const sel=document.getElementById('teamsel');
+const names=D.standings.map(t=>t.n).slice().sort();
+names.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o);});
+const params=new URLSearchParams(location.search);
+const initial=params.get('team')&&D.books[params.get('team')]?params.get('team'):(localStorage.getItem('omni_team')||'Jimmy Montchal');
+sel.value=D.books[initial]?initial:names[0];
+sel.addEventListener('change',()=>{try{localStorage.setItem('omni_team',sel.value);}catch(e){} render(sel.value);
+  const u=new URL(location.href);u.searchParams.set('team',sel.value);history.replaceState({},'',u);});
+document.querySelectorAll('.tb').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(x=>x.classList.remove('on'));
+  document.getElementById('panel-'+b.dataset.p).classList.add('on'); b.classList.add('on');}));
+render(sel.value);
+})();

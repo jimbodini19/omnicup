@@ -1,0 +1,45 @@
+const LEAGUE_DATA = {
+  asOf: "July 19, 2026",
+  leagueKey: "blaney.patrick-e3dal5vw",
+  sports: ["WBC","NCAAW","NCAAM","NCAAH","NBA","NHL","WC","PGA","MLB","NCAAF","NFL"],
+  scored: ["WBC","NCAAW","NCAAM","NCAAH","NBA","NHL"],
+  live: ["WC","PGA","MLB","NCAAF","NFL"],
+  notes: {
+    WC: "World Cup concluded July 2026. Not yet scored in the app, so results below reflect on-field outcomes."
+  },
+  eliminated: {
+    "Netherlands": "Lost to Morocco on penalties in the round of 32, June 30 2026, after winning their group.",
+    "Spain": null, "England": null, "France": null, "Brazil": null, "Argentina": null,
+    "Portugal": null, "Morocco": null, "Italy": null, "Belgium": null, "Croatia": null,
+    "Ecuador": null, "Mexico": null, "Norway": null, "USA": null, "Colombia": null,
+    "Uruguay": null, "Germany": null, "Japan": null
+  },
+  standings: [
+    {n:"Gourav Patel",   p:300, e:393,   s:{WBC:20,NCAAW:80,NCAAM:0, NCAAH:20,NBA:80,NHL:100}},
+    {n:"Brad Monachino", p:230, e:334.9, s:{WBC:80,NCAAW:50,NCAAM:20,NCAAH:80,NBA:0, NHL:0}},
+    {n:"Brian Hoders",   p:230, e:299.5, s:{WBC:20,NCAAW:20,NCAAM:80,NCAAH:40,NBA:20,NHL:50}},
+    {n:"Art Cady",       p:130, e:246,   s:{WBC:30,NCAAW:0, NCAAM:20,NCAAH:0, NBA:30,NHL:50}},
+    {n:"Jimmy Montchal", p:120, e:203.4, s:{WBC:20,NCAAW:0, NCAAM:30,NCAAH:20,NBA:20,NHL:30}},
+    {n:"Anthony Swope",  p:110, e:226.7, s:{WBC:30,NCAAW:30,NCAAM:50,NCAAH:0, NBA:0, NHL:0}},
+    {n:"Chris Frank",    p:100, e:216.2, s:{WBC:0, NCAAW:0, NCAAM:0, NCAAH:30,NBA:50,NHL:20}},
+    {n:"Jeff Schieber",  p:100, e:184.5, s:{WBC:20,NCAAW:0, NCAAM:0, NCAAH:50,NBA:30,NHL:0}},
+    {n:"Patrick Blaney", p:90,  e:207,   s:{WBC:50,NCAAW:0, NCAAM:20,NCAAH:0, NBA:20,NHL:0}},
+    {n:"Matt Fuller",    p:50,  e:178.8, s:{WBC:0, NCAAW:50,NCAAM:0, NCAAH:0, NBA:0, NHL:0}},
+    {n:"Dan Hatz",       p:50,  e:168.6, s:{WBC:0, NCAAW:0, NCAAM:50,NCAAH:0, NBA:0, NHL:0}},
+    {n:"Justin Beitlich",p:50,  e:97.6,  s:{WBC:0, NCAAW:0, NCAAM:0, NCAAH:30,NBA:20,NHL:0}}
+  ],
+  books: {
+    "Matt Fuller": {slot:1, picks:"NCAAW^UConn Huskies;WC^Spain;WC^England;PGA^Jon Rahm;NCAAM^Iowa State Cyclones;NCAAF^Alabama Crimson Tide;NFL^Baltimore Ravens;NHL^Dallas Stars;NFL^Houston Texans;NFL^Indianapolis Colts;NCAAF^Arizona State Sun Devils;NFL^Pittsburgh Steelers;NFL^Atlanta Falcons;NCAAF^Tennessee Volunteers;NCAAW^Duke Blue Devils;PGA^Patrick Reed;MLB^Arizona Diamondbacks;WBC^Panama;NBA^Phoenix Suns;NCAAH^Saint Thomas"},
+    "Patrick Blaney": {slot:2, picks:"WBC^USA;PGA^Rory McIlroy;WC^France;NCAAF^Oregon Ducks;NBA^Detroit Pistons;MLB^Atlanta Braves;NFL^Detroit Lions;NFL^Cincinnati Bengals;NHL^Florida Panthers;MLB^Texas Rangers;NCAAM^BYU Cougars;NCAAM^Virginia Cavaliers;NCAAH^Providence;NCAAM^Tennessee Volunteers;PGA^Robert MacIntyre;NBA^Golden State Warriors;NCAAF^Clemson Tigers;PGA^Russell Henley;NCAAM^Vanderbilt Commodores;NCAAW^Kentucky Wildcats"},
+    "Anthony Swope": {slot:3, picks:"MLB^Los Angeles Dodgers;NCAAW^Texas Longhorns;NCAAM^Connecticut Huskies;NFL^New England Patriots;NCAAF^USC Trojans;NCAAF^Miami Hurricanes;NFL^Los Angeles Chargers;NCAAM^Michigan State Spartans;NFL^Jacksonville Jaguars;PGA^Jordan Spieth;NCAAH^Boston College;WBC^Italy;NBA^Charlotte Hornets;NCAAM^Kentucky Wildcats;WBC^Cuba;NCAAH^Connecticut;MLB^Cincinnati Reds;PGA^Joaquin Niemann;WC^Morocco;NHL^Toronto Maple Leafs"},
+    "Jeff Schieber": {slot:4, picks:"PGA^Scottie Scheffler;NHL^Tampa Bay Lightning;NBA^Cleveland Cavaliers;NHL^Edmonton Oilers;WBC^Puerto Rico;NCAAH^Wisconsin;NFL^Green Bay Packers;NCAAM^Texas Tech Red Raiders;MLB^Detroit Tigers;NCAAH^Penn St.;NFL^Dallas Cowboys;MLB^Kansas City Royals;WC^Italy;NCAAM^Alabama Crimson Tide;NCAAH^Cornell;NCAAF^Missouri Tigers;NCAAW^Louisville Cardinals;NCAAW^Maryland Terrapins;NCAAM^Saint Mary's Gaels;NCAAF^South Carolina Gamecocks"},
+    "Brian Hoders": {slot:5, picks:"NCAAM^Michigan Wolverines;NCAAH^Michigan St.;WC^Brazil;NHL^Vegas Golden Knights;PGA^Tommy Fleetwood;NFL^Chicago Bears;MLB^Chicago Cubs;NCAAM^Nebraska Cornhuskers;NCAAF^Oklahoma Sooners;NBA^Los Angeles Lakers;NCAAW^Michigan Wolverines;WBC^Korea;NCAAH^Minnesota-Duluth;WC^Belgium;NCAAH^Boston University;NHL^Utah Mammoth;WBC^Colombia;NCAAF^Washington Huskies;WBC^Israel;NHL^Columbus Blue Jackets"},
+    "Art Cady": {slot:6, picks:"NBA^Oklahoma City Thunder;WBC^Dominican Republic;WC^Argentina;NCAAF^Indiana Hoosiers;NFL^Kansas City Chiefs;MLB^Toronto Blue Jays;NFL^San Francisco 49ers;NCAAM^Purdue Boilermakers;MLB^Houston Astros;NCAAW^Vanderbilt Commodores;NCAAM^Arkansas Razorbacks;NFL^Tampa Bay Buccaneers;NHL^Buffalo Sabres;WC^Croatia;NCAAF^Auburn Tigers;NHL^Montreal Canadiens;NCAAF^BYU Cougars;WC^Ecuador;PGA^Matt Fitzpatrick;NCAAH^Massachusetts"},
+    "Jimmy Montchal": {slot:7, picks:"NHL^Colorado Avalanche;NCAAM^Arizona Wildcats;NCAAF^Georgia Bulldogs;MLB^New York Yankees;NCAAW^LSU Tigers;NBA^Houston Rockets;NCAAF^Texas A&M Aggies;WC^Netherlands;NCAAH^Quinnipiac;PGA^Hideki Matsuyama;WBC^Canada;NBA^Philadelphia 76ers;NCAAF^Michigan Wolverines;MLB^San Diego Padres;NCAAM^Louisville Cardinals;WBC^Netherlands;NCAAH^Dartmouth;NHL^Pittsburgh Penguins;NHL^New York Islanders;NFL^Cleveland Browns"},
+    "Gourav Patel": {slot:8, picks:"WBC^Japan;NCAAW^UCLA Bruins;NHL^Carolina Hurricanes;NFL^Buffalo Bills;WC^Portugal;NBA^New York Knicks;MLB^Boston Red Sox;NHL^Minnesota Wild;NCAAH^Western Michigan;PGA^Justin Rose;NFL^Washington Commanders;WC^Norway;NCAAF^Florida Gators;MLB^San Francisco Giants;NCAAF^Penn State Nittany Lions;PGA^Chris Gotterup;MLB^Cleveland Guardians;NHL^Ottawa Senators;NCAAH^Maine;NCAAM^Saint Louis Billikens"},
+    "Brad Monachino": {slot:9, picks:"NCAAW^South Carolina Gamecocks;NCAAM^Duke Blue Devils;NFL^Los Angeles Rams;NCAAF^Texas Longhorns;WBC^Venezuela;WBC^Mexico;NCAAF^Texas Tech Red Raiders;MLB^Philadelphia Phillies;NBA^Orlando Magic;PGA^Viktor Hovland;NCAAH^Denver;MLB^Milwaukee Brewers;WC^Mexico;NCAAM^North Carolina Tar Heels;NHL^Washington Capitals;PGA^Shane Lowry;NFL^Carolina Panthers;NCAAF^Utah Utes;PGA^Will Zalatoris;NCAAF^SMU Mustangs"},
+    "Dan Hatz": {slot:10, picks:"NBA^Denver Nuggets;NCAAF^Ohio State Buckeyes;NFL^Seattle Seahawks;NCAAM^Illinois Fighting Illini;PGA^Bryson Dechambeau;MLB^Seattle Mariners;NCAAM^Kansas Jayhawks;MLB^New York Mets;NCAAF^Mississippi;PGA^Justin Thomas;NCAAW^Iowa Hawkeyes;NCAAF^Iowa Hawkeyes;NHL^Los Angeles Kings;NCAAM^Iowa Hawkeyes;NFL^New York Giants;NCAAM^Wisconsin Badgers;PGA^Cameron Young;WBC^Chinese Taipei;WC^Japan;NCAAH^Harvard"},
+    "Justin Beitlich": {slot:11, picks:"NBA^Boston Celtics;NCAAH^Michigan;NCAAM^Florida Gators;NCAAM^Houston Cougars;NFL^Denver Broncos;NCAAM^Gonzaga Bulldogs;NFL^Minnesota Vikings;NBA^Minnesota Timberwolves;MLB^Baltimore Orioles;WC^USA;NHL^Detroit Red Wings;NCAAM^St. John's Red Storm;NCAAW^Oklahoma Sooners;WC^Colombia;WC^Uruguay;NBA^Los Angeles Clippers;NCAAF^TCU Horned Frogs;NCAAM^Miami Redhawks;WBC^Great Britain;PGA^Jason Day"},
+    "Chris Frank": {slot:12, picks:"NCAAF^Notre Dame Fighting Irish;NBA^San Antonio Spurs;NCAAH^North Dakota;NCAAF^LSU Tigers;NFL^Philadelphia Eagles;WC^Germany;PGA^Xander Schauffele;PGA^Collin Morikawa;PGA^Ludvig Aberg;PGA^Brooks Koepka;PGA^Tyrrell Hatton;PGA^Wyndham Clark;PGA^Patrick Cantlay;PGA^Sungjae Im;PGA^Tony Finau;NCAAM^Texas A&M Aggies;NHL^Philadelphia Flyers;NCAAW^Syracuse Orange;MLB^Minnesota Twins;WBC^Brazil"}
+  }
+};
