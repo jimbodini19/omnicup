@@ -1,32 +1,34 @@
 const LEAGUE_DATA = {
-  asOf: "July 19, 2026",
+  asOf: "December 4, 2026",
   leagueKey: "blaney.patrick-e3dal5vw",
   sports: ["WBC","NCAAW","NCAAM","NCAAH","NBA","NHL","WC","PGA","MLB","NCAAF","NFL"],
-  scored: ["WBC","NCAAW","NCAAM","NCAAH","NBA","NHL"],
-  live: ["WC","PGA","MLB","NCAAF","NFL"],
+  scored: ["WBC","NCAAW","NCAAM","NCAAH","NBA","NHL","WC","PGA","MLB"],
+  live: ["NCAAF","NFL"],
   notes: {
     WC: "World Cup concluded July 2026. Not yet scored in the app, so results below reflect on-field outcomes."
   },
   eliminated: {
-    "Netherlands": "Lost to Morocco on penalties in the round of 32, June 30 2026, after winning their group.",
+    "Texas A&M Aggies": "Outside every projected 12-team CFP bracket as of Dec 4 2026. Bowl-bound at best, so no realistic playoff scoring. Provisional until the Dec 7 selection.",
+    "Michigan Wolverines": "Not in any projected CFP bracket as of Dec 4 2026. Same read as Texas A&M.",
+    "Netherlands": "Eliminated in the World Cup round of 32 (scored 0). Sport is now fully resolved.",
     "Spain": null, "England": null, "France": null, "Brazil": null, "Argentina": null,
     "Portugal": null, "Morocco": null, "Italy": null, "Belgium": null, "Croatia": null,
     "Ecuador": null, "Mexico": null, "Norway": null, "USA": null, "Colombia": null,
     "Uruguay": null, "Germany": null, "Japan": null
   },
   standings: [
-    {n:"Gourav Patel",   p:300, e:393,   s:{WBC:20,NCAAW:80,NCAAM:0, NCAAH:20,NBA:80,NHL:100}},
-    {n:"Brad Monachino", p:230, e:334.9, s:{WBC:80,NCAAW:50,NCAAM:20,NCAAH:80,NBA:0, NHL:0}},
-    {n:"Brian Hoders",   p:230, e:299.5, s:{WBC:20,NCAAW:20,NCAAM:80,NCAAH:40,NBA:20,NHL:50}},
-    {n:"Art Cady",       p:130, e:246,   s:{WBC:30,NCAAW:0, NCAAM:20,NCAAH:0, NBA:30,NHL:50}},
-    {n:"Jimmy Montchal", p:120, e:203.4, s:{WBC:20,NCAAW:0, NCAAM:30,NCAAH:20,NBA:20,NHL:30}},
-    {n:"Anthony Swope",  p:110, e:226.7, s:{WBC:30,NCAAW:30,NCAAM:50,NCAAH:0, NBA:0, NHL:0}},
-    {n:"Chris Frank",    p:100, e:216.2, s:{WBC:0, NCAAW:0, NCAAM:0, NCAAH:30,NBA:50,NHL:20}},
-    {n:"Jeff Schieber",  p:100, e:184.5, s:{WBC:20,NCAAW:0, NCAAM:0, NCAAH:50,NBA:30,NHL:0}},
-    {n:"Patrick Blaney", p:90,  e:207,   s:{WBC:50,NCAAW:0, NCAAM:20,NCAAH:0, NBA:20,NHL:0}},
-    {n:"Matt Fuller",    p:50,  e:178.8, s:{WBC:0, NCAAW:50,NCAAM:0, NCAAH:0, NBA:0, NHL:0}},
-    {n:"Dan Hatz",       p:50,  e:168.6, s:{WBC:0, NCAAW:0, NCAAM:50,NCAAH:0, NBA:0, NHL:0}},
-    {n:"Justin Beitlich",p:50,  e:97.6,  s:{WBC:0, NCAAW:0, NCAAM:0, NCAAH:30,NBA:20,NHL:0}}
+    {n:"Gourav Patel",   p:370, e:400,   s:{WBC:20,NCAAW:80,NCAAM:0, NCAAH:20,NBA:80,NHL:100,WC:20, PGA:20,MLB:30, NCAAF:0,NFL:0}},
+    {n:"Brad Monachino", p:310, e:374.5, s:{WBC:80,NCAAW:50,NCAAM:20,NCAAH:80,NBA:0, NHL:0,  WC:0,  PGA:0, MLB:80, NCAAF:0,NFL:0}},
+    {n:"Brian Hoders",   p:250, e:268.4, s:{WBC:20,NCAAW:20,NCAAM:80,NCAAH:40,NBA:20,NHL:50, WC:20, PGA:0, MLB:0,  NCAAF:0,NFL:0}},
+    {n:"Art Cady",       p:180, e:237.5, s:{WBC:30,NCAAW:0, NCAAM:20,NCAAH:0, NBA:30,NHL:50, WC:50, PGA:0, MLB:0,  NCAAF:0,NFL:0}},
+    {n:"Jeff Schieber",  p:180, e:207.8, s:{WBC:20,NCAAW:0, NCAAM:0, NCAAH:50,NBA:30,NHL:0,  WC:0,  PGA:80,MLB:0,  NCAAF:0,NFL:0}},
+    {n:"Patrick Blaney", p:170, e:212.7, s:{WBC:50,NCAAW:0, NCAAM:20,NCAAH:0, NBA:20,NHL:0,  WC:30, PGA:30,MLB:20, NCAAF:0,NFL:0}},
+    {n:"Anthony Swope",  p:160, e:217.1, s:{WBC:30,NCAAW:30,NCAAM:50,NCAAH:0, NBA:0, NHL:0,  WC:20, PGA:0, MLB:30, NCAAF:0,NFL:0}},
+    {n:"Matt Fuller",    p:160, e:213.2, s:{WBC:0, NCAAW:50,NCAAM:0, NCAAH:0, NBA:0, NHL:0,  WC:110,PGA:0, MLB:0,  NCAAF:0,NFL:0}},
+    {n:"Jimmy Montchal", p:160, e:198.1, s:{WBC:20,NCAAW:0, NCAAM:30,NCAAH:20,NBA:20,NHL:30, WC:0,  PGA:0, MLB:40, NCAAF:0,NFL:0}},
+    {n:"Chris Frank",    p:120, e:170.3, s:{WBC:0, NCAAW:0, NCAAM:0, NCAAH:30,NBA:50,NHL:20, WC:0,  PGA:20,MLB:0,  NCAAF:0,NFL:0}},
+    {n:"Dan Hatz",       p:70,  e:128,   s:{WBC:0, NCAAW:0, NCAAM:50,NCAAH:0, NBA:0, NHL:0,  WC:0,  PGA:20,MLB:0,  NCAAF:0,NFL:0}},
+    {n:"Justin Beitlich",p:50,  e:65.9,  s:{WBC:0, NCAAW:0, NCAAM:0, NCAAH:30,NBA:20,NHL:0,  WC:0,  PGA:0, MLB:0,  NCAAF:0,NFL:0}}
   ],
   books: {
     "Matt Fuller": {slot:1, picks:"NCAAW^UConn Huskies;WC^Spain;WC^England;PGA^Jon Rahm;NCAAM^Iowa State Cyclones;NCAAF^Alabama Crimson Tide;NFL^Baltimore Ravens;NHL^Dallas Stars;NFL^Houston Texans;NFL^Indianapolis Colts;NCAAF^Arizona State Sun Devils;NFL^Pittsburgh Steelers;NFL^Atlanta Falcons;NCAAF^Tennessee Volunteers;NCAAW^Duke Blue Devils;PGA^Patrick Reed;MLB^Arizona Diamondbacks;WBC^Panama;NBA^Phoenix Suns;NCAAH^Saint Thomas"},

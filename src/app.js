@@ -16,7 +16,7 @@ const maxRem=Math.max.apply(null,D.standings.map(rem));
 
 function statusOf(p){
   if(D.scored.indexOf(p.sport)>-1) return 'scored';
-  if(p.sport==='WC') return (D.eliminated[p.entry]!==undefined)?'out':'live';
+  if(D.eliminated[p.entry]) return 'out';
   return 'live';
 }
 
@@ -116,12 +116,11 @@ function render(name){
   h='<div class="card b">There are no lineups, waivers or trades in this format. Every book is locked from draft day, so this is about knowing which events still matter and when.</div>';
   h+='<div class="sec-lbl">Remaining calendar</div><table><thead><tr><th>When</th><th>Sport</th><th>Event</th><th>This team</th></tr></thead><tbody>';
   const CAL=[
-    {w:'Aug to Dec 2026',s:'NCAAF',e:'Regular season'},
-    {w:'Sep 2026 to Jan 2027',s:'NFL',e:'Regular season'},
-    {w:'Late Sep to Oct 2026',s:'MLB',e:'Playoffs and World Series'},
-    {w:'Through 2026',s:'PGA',e:'Remaining majors and playoff events'},
-    {w:'Dec 2026 to Jan 2027',s:'NCAAF',e:'Conference titles and the CFP'},
-    {w:'Feb 2027',s:'NFL',e:'Playoffs and Super Bowl'}
+    {w:"Dec 7 2026",s:"NCAAF",e:"CFP selection and seeding"},
+    {w:"Dec 2026 to Jan 2027",s:"NCAAF",e:"Bowls and the 12-team playoff"},
+    {w:"Jan 19 2027",s:"NCAAF",e:"CFP National Championship"},
+    {w:"Jan 2027",s:"NFL",e:"Playoffs begin"},
+    {w:"Feb 8 2027",s:"NFL",e:"Super Bowl LXI"}
   ];
   CAL.forEach(c=>{
     const mine=(bySport[c.s]||[]).map(p=>p.entry).join(', ');
