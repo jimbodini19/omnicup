@@ -82,7 +82,7 @@ function render(name){
   h='<div class="card b"><strong style="color:var(--text)">Two different questions.</strong> <strong>Points</strong> is where a team stands now. <strong>Left</strong> is expected minus current, meaning what the league model still projects from unscored sports. Sorting by Left is the honest read on direction.</div>';
   h+='<div class="sec-lbl">By points</div><table><thead><tr><th>#</th><th>Team</th><th class="num">Pts</th><th class="num">Exp</th><th class="num">Left</th><th style="width:28%">Upside left</th></tr></thead><tbody>';
   D.standings.forEach((t,i)=>{
-    h+='<tr class="'+(t.n===name?'me':'')+'"><td class="num dim">'+(i+1)+'</td><td>'+esc(t.n)+'</td>'+
+    h+='<tr class="'+(t.n===name?'me':'')+'"><td class="num dim">'+(i+1)+'</td><td class="team-link" data-team="'+esc(t.n)+'">'+esc(t.n)+'</td>'+
        '<td class="num" style="font-weight:700;color:var(--text)">'+t.p+'</td><td class="num dim">'+t.e+'</td>'+
        '<td class="num" style="font-weight:700;color:'+(rem(t)>=100?'var(--green)':rem(t)>=85?'var(--yellow)':'var(--red)')+'">'+rem(t)+'</td>'+
        '<td><div class="bar"><i style="width:'+Math.round(rem(t)/maxRem*100)+'%"></i></div></td></tr>';
@@ -90,7 +90,7 @@ function render(name){
   h+='</tbody></table>';
   h+='<div class="sec-lbl">Scored sports</div><div class="scroll"><table><thead><tr><th>Team</th>'+D.scored.map(s=>'<th class="num">'+s+'</th>').join('')+'</tr></thead><tbody>';
   D.standings.forEach(t=>{
-    h+='<tr class="'+(t.n===name?'me':'')+'"><td>'+esc(t.n)+'</td>'+D.scored.map(s=>{const v=t.s[s]||0;
+    h+='<tr class="'+(t.n===name?'me':'')+'"><td class="team-link" data-team="'+esc(t.n)+'">'+esc(t.n)+'</td>'+D.scored.map(s=>{const v=t.s[s]||0;
       return '<td class="num" style="color:'+(v>=80?'var(--green)':v>=30?'var(--yellow)':v>0?'var(--text2)':'var(--text3)')+'">'+v+'</td>';}).join('')+'</tr>';
   });
   h+='</tbody></table></div>';
@@ -141,11 +141,23 @@ function ord(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[
 const sel=document.getElementById('teamsel');
 const names=D.standings.map(t=>t.n).slice().sort();
 names.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o);});
+function selectTeam(name){
+  if(!D.books[name]) return;
+  sel.value=name;
+  try{localStorage.setItem('omni_team',name);}catch(e){}
+  const u=new URL(location.href);u.searchParams.set('team',name);history.replaceState({},'',u);
+  render(name);
+}
 const params=new URLSearchParams(location.search);
 const initial=params.get('team')&&D.books[params.get('team')]?params.get('team'):(localStorage.getItem('omni_team')||'Jimmy Montchal');
 sel.value=D.books[initial]?initial:names[0];
-sel.addEventListener('change',()=>{try{localStorage.setItem('omni_team',sel.value);}catch(e){} render(sel.value);
-  const u=new URL(location.href);u.searchParams.set('team',sel.value);history.replaceState({},'',u);});
+sel.addEventListener('change',()=>selectTeam(sel.value));
+// delegated click: any team name in the standings tables switches the view
+document.addEventListener('click',function(e){
+  const cell=e.target.closest('.team-link');
+  if(cell&&cell.dataset.team){ selectTeam(cell.dataset.team);
+    document.getElementById('sub').scrollIntoView({behavior:'smooth',block:'start'}); }
+});
 document.querySelectorAll('.tb').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
   document.querySelectorAll('.tb').forEach(x=>x.classList.remove('on'));

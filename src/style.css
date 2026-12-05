@@ -42,3 +42,7 @@ tr.me td:nth-child(2){font-weight:700;color:var(--text)}
 .scroll{overflow-x:auto}
 .foot{margin-top:22px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--text3)}
 @media(max-width:640px){.hdr-right{width:100%;margin-left:0}.sel{flex:1}}
+
+.team-link{cursor:pointer;color:var(--blue)}
+.team-link:hover{text-decoration:underline}
+tr.me td.team-link{color:var(--text)}
