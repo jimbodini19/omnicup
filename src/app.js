@@ -99,15 +99,26 @@ function render(name){
   // BOOK
   h='<div class="legend"><span><span class="dot" style="background:var(--green)"></span>Live</span>'+
     '<span><span class="dot" style="background:var(--red)"></span>Eliminated</span>'+
-    '<span><span class="dot" style="background:var(--text3)"></span>Sport already scored</span></div>';
-  h+='<table><thead><tr><th class="num">Pick</th><th>Sport</th><th>Entry</th><th>Status</th></tr></thead><tbody>';
-  book.forEach(p=>{
-    const st=statusOf(p);
-    const pill=st==='live'?'<span class="pill p-live">LIVE</span>':st==='out'?'<span class="pill p-dead">OUT</span>':'<span class="pill p-done">SCORED</span>';
-    h+='<tr><td class="num dim">'+p.pick+'</td><td class="dim">'+p.sport+'</td><td style="color:var(--text)">'+esc(p.entry)+'</td><td>'+pill+'</td></tr>';
+    '<span><span class="dot" style="background:var(--text3)"></span>Final (points earned)</span></div>';
+  h+='<table><thead><tr><th class="num">Pick</th><th>Sport</th><th>Entry</th><th class="num">Result</th></tr></thead><tbody>';
+  var rr=(D.results&&D.results[name])||{};
+  book.forEach(function(p){
+    var cell;
+    if(Object.prototype.hasOwnProperty.call(rr,p.pick)){
+      var pts=rr[p.pick];
+      cell='<span style="font-weight:700;color:'+(pts>0?'var(--green)':'var(--text3)')+'">'+pts+' pts</span>';
+    } else if(D.eliminated[p.entry]){
+      cell='<span class="pill p-dead">OUT</span>';
+    } else {
+      cell='<span class="pill p-live">LIVE</span>';
+    }
+    h+='<tr><td class="num dim">'+p.pick+'</td><td class="dim">'+p.sport+'</td><td style="color:var(--text)">'+esc(p.entry)+'</td><td class="num">'+cell+'</td></tr>';
   });
   h+='</tbody></table>';
-  const cnt={}; book.forEach(p=>{cnt[p.sport]=(cnt[p.sport]||0)+1;});
+  var booked=book.reduce(function(a,p){return a+(rr[p.pick]||0);},0);
+  h+='<div class="card"><strong style="color:var(--text)">Points banked so far: '+booked+'.</strong> '+
+     'Each row shows that entry\'s own result, taken straight from the league big board. LIVE entries have not been scored yet; OUT means eliminated with no points.</div>';
+    const cnt={}; book.forEach(p=>{cnt[p.sport]=(cnt[p.sport]||0)+1;});
   const alloc=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(s=>s+' '+cnt[s]).join('  ·  ');
   h+='<div class="card"><strong style="color:var(--text)">Draft allocation.</strong> '+ROUNDS+' picks from slot '+D.books[name].slot+'.<br><span class="dim">'+alloc+'</span></div>';
   document.getElementById('panel-roster').innerHTML=h;
@@ -131,8 +142,38 @@ function render(name){
   h+='<div class="sec-lbl">Scoring</div><div class="card">Points are awarded by how far an entry advances: <strong style="color:var(--green)">80</strong>, <strong style="color:var(--yellow)">50</strong>, <strong style="color:var(--yellow)">30</strong>, <strong class="dim">20</strong>, or <strong style="color:var(--text3)">0</strong>. One 100 has been awarded in NHL.</div>';
   if(D.notes.WC) h+='<div class="card y"><strong style="color:var(--yellow)">Note on the World Cup.</strong> '+esc(D.notes.WC)+'</div>';
   document.getElementById('panel-watch').innerHTML=h;
+  renderBigBoard(name);
 
   document.getElementById('foot').innerHTML='Data pulled from the Omnifantasy big board and standings on '+D.asOf+'. Static snapshot, no live connection.';
+}
+function renderBigBoard(name){
+  var slotOwner={}; Object.keys(D.books).forEach(function(o){slotOwner[D.books[o].slot]=o;});
+  var pad=function(n){return String(n).padStart(2,'0');};
+  var booksCache={}; Object.keys(D.books).forEach(function(o){
+    booksCache[o]=D.books[o].picks.split(';').map(function(x){return x.split('^');});});
+  var h='<div class="card b"><strong style="color:var(--text)">The full draft, in order.</strong> All 240 picks, snake order. Your rows are highlighted. Result is the points that entry earned, or LIVE / OUT for sports not yet scored.</div>';
+  h+='<div class="scroll"><table><thead><tr><th class="num">Pick</th><th>Team</th><th>Owner</th><th class="num">Pts</th></tr></thead><tbody>';
+  for(var r=1;r<=20;r++){
+    h+='<tr><td colspan="4" style="background:var(--bg3);color:var(--text2);font-size:11px;font-weight:700;letter-spacing:.5px;padding:5px 6px">ROUND '+r+'</td></tr>';
+    for(var pos=1;pos<=12;pos++){
+      var sl=(r%2===1)?pos:(13-pos);
+      var o=slotOwner[sl]; if(!o) continue;
+      var pick=r+'.'+pad(pos);
+      var entry=(booksCache[o][r-1]||['',''])[1];
+      var sport=(booksCache[o][r-1]||[''])[0];
+      var rr=(D.results&&D.results[o])||{};
+      var res;
+      if(Object.prototype.hasOwnProperty.call(rr,pick)){ var pts=rr[pick]; res='<span style="font-weight:700;color:'+(pts>0?'var(--green)':'var(--text3)')+'">'+pts+'</span>'; }
+      else if(D.eliminated[entry]){ res='<span class="pill p-dead">OUT</span>'; }
+      else { res='<span class="pill p-live">LIVE</span>'; }
+      h+='<tr class="'+(o===name?'me':'')+'"><td class="num dim">'+pick+'</td>'+
+         '<td style="color:var(--text)"><span class="dim" style="font-size:11px">'+sport+'</span> '+esc(entry)+'</td>'+
+         '<td class="team-link" data-team="'+esc(o)+'">'+esc(o)+'</td>'+
+         '<td class="num">'+res+'</td></tr>';
+    }
+  }
+  h+='</tbody></table></div>';
+  document.getElementById('panel-board').innerHTML=h;
 }
 function kpi(v,l,c){return '<div class="kpi"><div class="v" style="color:'+c+'">'+v+'</div><div class="l">'+l+'</div></div>';}
 function ord(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
